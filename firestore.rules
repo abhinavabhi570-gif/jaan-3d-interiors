@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 9876543210 എന്നത് നിങ്ങളുടെ 10 അക്ക അഡ്മിൻ ഫോൺ നമ്പറാക്കി മാറ്റുക
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == "9876543210@jaan3d.app";
+    }
+
+    match /portfolio/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /publicReviews/{doc} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    match /previews/{doc} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      // ക്ലയന്റിന് പ്രിവ്യൂ ലോക്ക് ചെയ്യാനും (viewed: true) റിവ്യൂ നൽകാനും മാത്രം അനുമതി
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['viewed', 'viewedAt', 'status', 'rating', 'reviews']) &&
+        (!('viewed' in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data.viewed == true)
+      );
+    }
+
+    match /enquiries/{doc} {
+      allow read, create: if request.auth != null;
+      allow update, delete: if isAdmin();
+    }
+
+    match /users/{uid} {
+      allow read, write: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+
+    // ചാറ്റ് ഹെഡറും മെസ്സേജുകളും (Parent doc + Subcollection രണ്ടും പ്രവർത്തിക്കാൻ)
+    match /chats/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

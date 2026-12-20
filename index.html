@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAAN 3D &amp; Interiors | Kollam — Civil 3D Modeling, Render &amp; Interior Studio</title>
+  <meta name="description" content="JAAN 3D &amp; Interiors, Kollam — Civil Engineering 3D Modeling, Exterior Elevation, Luxury 3D Interior Design &amp; 4K Walkthrough Videos." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f6dc88'/%3E%3Cstop offset='100%25' stop-color='%239a7617'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='24' fill='%2306080d'%3EJ3D%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="bg-canvas">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <!-- Mode Status Strip (Automatically hides in Live Firebase Mode) -->
+  <div id="demoModeStrip" class="mode-strip hidden" data-i18n-html="demo_banner"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-mark">J3D</div>
+        <div class="brand-text">
+          <h1>JAAN 3D &amp; Interiors</h1>
+          <span data-i18n="brand_sub">Kollam • Civil &amp; Interior Studio</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-link-btn active" id="navHomeBtn" onclick="navigateTo('home')" data-i18n="nav_home">ഹോം</button>
+        <a href="#portfolioSection" onclick="navigateTo('home', 'portfolioSection'); return false;" data-i18n="nav_works">3D വർക്കുകൾ</a>
+        <a href="#calculatorSection" onclick="navigateTo('home', 'calculatorSection'); return false;" data-i18n="nav_calc">ഫീസ് കാൽക്കുലേറ്റർ</a>
+        <a href="#reviewsSection" onclick="navigateTo('home', 'reviewsSection'); return false;" data-i18n="nav_reviews">ക്ലയന്റ് റിവ്യൂസ്</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="desktop-lang-wrap">
+          <select id="langSwitcher" class="lang-select" onchange="setLanguage(this.value)" aria-label="Select Language">
+            <option value="ml">🌐 മലയാളം</option>
+            <option value="en">🌐 English</option>
+            <option value="hi">🌐 हिन्दी</option>
+            <option value="ta">🌐 தமிழ்</option>
+          </select>
+        </div>
+        <div id="navAuthArea" style="display:flex; gap:8px; align-items:center;"></div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0;">
+        <span style="font-size:0.84rem; color:var(--gold-light);">Language / ഭാഷ:</span>
+        <select id="mobileLangSwitcher" class="lang-select" onchange="setLanguage(this.value)" aria-label="Mobile Select Language">
+          <option value="ml">🌐 മലയാളം</option>
+          <option value="en">🌐 English</option>
+          <option value="hi">🌐 हिन्दी</option>
+          <option value="ta">🌐 தமிழ்</option>
+        </select>
+      </div>
+      <button onclick="navigateTo('home'); toggleMobileMenu(false);" data-i18n="nav_home">ഹോം</button>
+      <button onclick="navigateTo('home', 'portfolioSection'); toggleMobileMenu(false);" data-i18n="nav_works">3D വർക്കുകൾ</button>
+      <button onclick="navigateTo('home', 'calculatorSection'); toggleMobileMenu(false);" data-i18n="nav_calc">ഫീസ് കാൽക്കുലേറ്റർ</button>
+      <button onclick="navigateTo('home', 'reviewsSection'); toggleMobileMenu(false);" data-i18n="nav_reviews">ക്ലയന്റ് റിവ്യൂസ്</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: PUBLIC HOME VIEW -->
+  <main id="view-home">
+    <section class="hero">
+      <div class="container">
+        <div class="location-pill" data-i18n="hero_pill">✦ Kollam's Premier Civil 3D &amp; Interior Studio</div>
+        <h2>
+          <span data-i18n="hero_title_1">നിങ്ങളുടെ സ്വപ്ന ഭവനം</span> <br />
+          <span class="text-gradient" data-i18n="hero_title_2">റിയലിസ്റ്റിക് 3D-യിൽ</span>
+          <span data-i18n="hero_title_3">കാണാം</span>
+        </h2>
+        <p data-i18n="hero_desc"></p>
+
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="navigateTo('home', 'calculatorSection')" data-i18n="hero_btn_calc">ഫീസ് കണക്കാക്കുക</button>
+          <button class="btn btn-outline" onclick="navigateTo('home', 'portfolioSection')" data-i18n="hero_btn_works">3D വർക്കുകൾ കാണുക</button>
+          <button class="btn btn-cyan" onclick="handleQuickEnquiry()" data-i18n="hero_btn_enquiry">എൻക്വയറി &amp; ലൈവ് ചാറ്റ്</button>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item"><h3 data-i18n="stat_1_t">3D Exterior</h3><span data-i18n="stat_1_s"></span></div>
+          <div class="stat-item"><h3 data-i18n="stat_2_t">3D Interiors</h3><span data-i18n="stat_2_s"></span></div>
+          <div class="stat-item"><h3 data-i18n="stat_3_t">3D Walkthrough</h3><span data-i18n="stat_3_s"></span></div>
+          <div class="stat-item"><h3 data-i18n="stat_4_t">View-Once Portal</h3><span data-i18n="stat_4_s"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolioSection" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="sec_works_tag">Selected Showcase</span>
+            <h2 data-i18n="sec_works_title">ഞങ്ങളുടെ 3D &amp; ഇന്റീരിയർ വർക്കുകൾ</h2>
+          </div>
+          <div class="filter-bar" id="portfolioFilterBar">
+            <button class="filter-btn active" onclick="setPortfolioFilter('all', this)" data-i18n="filter_all">എല്ലാം</button>
+            <button class="filter-btn" onclick="setPortfolioFilter('exterior', this)" data-i18n="filter_ext">Exterior 3D</button>
+            <button class="filter-btn" onclick="setPortfolioFilter('interior', this)" data-i18n="filter_int">Interior 3D</button>
+            <button class="filter-btn" onclick="setPortfolioFilter('video', this)" data-i18n="filter_vid">3D Video</button>
+          </div>
+        </div>
+        <div id="portfolioGrid" class="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section id="calculatorSection" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="sec_calc_tag">Instant Fee Estimator</span>
+            <h2 data-i18n="sec_calc_title">ഓട്ടോമാറ്റിക് ഫീസ് കാൽക്കുലേറ്റർ</h2>
+          </div>
+          <span class="badge badge-gold" id="rateSummaryBadge">Live Studio Rates</span>
+        </div>
+
+        <div class="glass-panel calc-wrapper">
+          <div>
+            <div class="input-group">
+              <label for="calcType" data-i18n="calc_type_lbl">Project Type</label>
+              <select id="calcType" onchange="calculateFee()">
+                <option value="exterior" data-i18n="calc_opt_ext">3D Exterior Elevation</option>
+                <option value="interior" data-i18n="calc_opt_int">3D Interior Design</option>
+                <option value="both" data-i18n="calc_opt_both">Exterior + Interior Combo</option>
+              </select>
+            </div>
+
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="calcSqFt" data-i18n="calc_sqft_lbl">Total Area (Sq. Ft)</label>
+                <input type="number" id="calcSqFt" value="1800" min="100" step="50" oninput="calculateFee()" />
+              </div>
+              <div class="input-group">
+                <label for="calcImages" data-i18n="calc_img_lbl">No. of Images</label>
+                <input type="number" id="calcImages" value="3" min="1" max="50" oninput="calculateFee()" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="calcViews" data-i18n="calc_views_lbl">No. of Views</label>
+                <input type="number" id="calcViews" value="2" min="1" max="20" oninput="calculateFee()" />
+              </div>
+              <div class="input-group">
+                <label data-i18n="calc_vid_lbl">3D Video Walkthrough</label>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="calcVideo" onchange="calculateFee()" />
+                  <span data-i18n="calc_vid_chk">Include 3D Walkthrough Video</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="estimate-box">
+            <div>
+              <span class="section-tag" data-i18n="calc_est_tag">Estimated Project Fee</span>
+              <div class="price-amount" id="totalEstimate">₹0</div>
+              <ul class="breakdown-list" id="estimateBreakdown"></ul>
+            </div>
+            <div>
+              <button class="btn btn-gold" style="width:100%;" onclick="carryEstimateToEnquiry()" data-i18n="calc_btn_send">Send Enquiry →</button>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:10px;" data-i18n="calc_disclaimer"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviewsSection" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="sec_rev_tag">Client Feedback</span>
+            <h2 data-i18n="sec_rev_title">ക്ലയന്റ് റിവ്യൂസ് &amp; റേറ്റിംഗ്സ്</h2>
+          </div>
+        </div>
+        <div id="publicReviewsGrid" class="reviews-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p style="margin-bottom:6px;"><strong>JAAN 3D &amp; Interiors — Kollam, Kerala</strong></p>
+        <p data-i18n="footer_sub"></p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- VIEW 2: AUTHENTICATION -->
+  <main id="view-auth" class="hidden">
+    <div class="container" style="min-height:80vh; display:grid; place-items:center; padding:36px 0;">
+      <div class="glass-panel" style="width:100%; max-width:450px;">
+        <div style="text-align:center; margin-bottom:20px;">
+          <span class="section-tag">JAAN 3D &amp; Interiors, Kollam</span>
+          <h2 style="font-family:'Space Grotesk', sans-serif;" data-i18n="auth_title">Client &amp; Admin Portal</h2>
+        </div>
+
+        <div class="tabs-bar" style="display:grid; grid-template-columns:1fr 1fr;">
+          <button class="tab-btn active" id="authTabLogin" onclick="switchAuthTab('login')" data-i18n="auth_tab_login">ലോഗിൻ</button>
+          <button class="tab-btn" id="authTabRegister" onclick="switchAuthTab('register')" data-i18n="auth_tab_reg">പുതിയ അക്കൗണ്ട്</button>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="input-group">
+            <label for="loginPhone" data-i18n="lbl_phone">Phone Number</label>
+            <input type="tel" id="loginPhone" data-i18n-placeholder="ph_phone" placeholder="9876543210" maxlength="10" required />
+          </div>
+          <div class="input-group">
+            <label for="loginPass" data-i18n="lbl_pass">Password</label>
+            <input type="password" id="loginPass" data-i18n-placeholder="ph_pass" placeholder="Password" required />
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-gold" style="width:100%; margin-top:6px;" data-i18n="btn_login">Login</button>
+        </form>
+
+        <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+          <div class="input-group">
+            <label for="regName" data-i18n="lbl_fullname">Full Name</label>
+            <input type="text" id="regName" data-i18n-placeholder="ph_fullname" placeholder="Full Name" required />
+          </div>
+          <div class="input-group">
+            <label for="regPhone" data-i18n="lbl_phone">Phone Number</label>
+            <input type="tel" id="regPhone" data-i18n-placeholder="ph_phone" placeholder="9876543210" maxlength="10" required />
+          </div>
+          <div class="input-group">
+            <label for="regPass" data-i18n="lbl_newpass">Password</label>
+            <input type="password" id="regPass" data-i18n-placeholder="ph_newpass" placeholder="Password" minlength="6" required />
+          </div>
+          <button type="submit" id="regSubmitBtn" class="btn btn-gold" style="width:100%; margin-top:6px;" data-i18n="btn_register">Register</button>
+        </form>
+
+        <div id="authDemoHint" class="hidden" style="margin-top:18px; padding:12px; border-radius:10px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); font-size:0.78rem; color:var(--text-muted);" data-i18n-html="auth_demo_hint"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: CLIENT DASHBOARD -->
+  <main id="view-client" class="hidden">
+    <div class="container portal-shell">
+      <div class="portal-header">
+        <div>
+          <span class="section-tag" data-i18n="client_portal_tag">Client Portal</span>
+          <h2 id="clientWelcomeTitle" style="font-family:'Space Grotesk', sans-serif;">Welcome</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="navigateTo('home')" data-i18n="btn_back_gallery">← Gallery</button>
+      </div>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" id="cTabBtn-previews" onclick="switchClientTab('previews')" data-i18n="ctab_previews">Previews</button>
+        <button class="tab-btn" id="cTabBtn-enquiry" onclick="switchClientTab('enquiry')" data-i18n="ctab_enquiry">Enquiry</button>
+        <button class="tab-btn" id="cTabBtn-messenger" onclick="switchClientTab('messenger')" data-i18n="ctab_messenger">Messenger</button>
+      </div>
+
+      <section id="cTab-previews">
+        <div class="glass-panel">
+          <div class="item-card-top">
+            <div>
+              <h3 style="font-family:'Space Grotesk', sans-serif;" data-i18n="client_pv_title">3D Previews</h3>
+              <p style="font-size:0.84rem; color:var(--text-muted);" data-i18n-html="client_pv_desc"></p>
+            </div>
+          </div>
+          <div id="clientPreviewsList" style="margin-top:16px;"></div>
+        </div>
+      </section>
+
+      <section id="cTab-enquiry" class="hidden">
+        <div class="form-grid" style="align-items:start;">
+          <div class="glass-panel">
+            <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:6px;" data-i18n="client_enq_title">Enquiry</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:16px;" data-i18n="client_enq_desc"></p>
+            <div id="pendingEstimateBanner" class="hidden" style="padding:12px; border-radius:10px; background:rgba(212,175,55,0.12); border:1px solid var(--border-gold); margin-bottom:16px; font-size:0.84rem;"></div>
+            <form id="clientEnquiryForm" onsubmit="submitClientEnquiry(event)">
+              <div id="dynamicEnquiryFields"></div>
+              <div class="input-group">
+                <label for="clientReqFile" data-i18n="lbl_req_file">Requirement File</label>
+                <input type="file" id="clientReqFile" accept="image/*,.pdf" />
+              </div>
+              <button type="submit" id="submitEnquiryBtn" class="btn btn-gold" style="width:100%;" data-i18n="btn_submit_enq">Submit</button>
+            </form>
+          </div>
+          <div class="glass-panel">
+            <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:14px;" data-i18n="client_enq_hist">My Enquiries</h3>
+            <div id="clientEnquiriesHistory"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cTab-messenger" class="hidden">
+        <div class="glass-panel" style="padding:0; overflow:hidden;">
+          <div class="chat-window" style="border:none;">
+            <div class="chat-header">
+              <div>
+                <strong data-i18n="chat_admin_title">Admin Support</strong>
+                <div style="font-size:0.75rem; color:var(--emerald);" data-i18n="chat_online">● Direct Studio Messenger</div>
+              </div>
+              <span class="badge badge-gold">Kollam Studio</span>
+            </div>
+            <div id="clientChatMessages" class="chat-messages"></div>
+            <form class="chat-input-bar" onsubmit="sendClientMessage(event)">
+              <input type="text" id="clientChatInput" data-i18n-placeholder="ph_client_chat" placeholder="..." required />
+              <button type="submit" class="btn btn-gold" data-i18n="btn_send">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- VIEW 4: SECURE VIEW-ONCE PREVIEW & REVIEW -->
+  <main id="view-preview" class="hidden">
+    <div class="container portal-shell" style="max-width:940px;">
+      <div class="portal-header">
+        <div>
+          <span class="section-tag" data-i18n="pv_tag">Secure Client Preview</span>
+          <h2 id="pvTitle" style="font-family:'Space Grotesk', sans-serif;">3D Project Preview</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="exitPreviewView()" data-i18n="btn_back">← Back</button>
+      </div>
+
+      <div class="glass-panel" style="margin-bottom:22px;">
+        <div class="item-card-top">
+          <div id="pvBadges" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+          <div id="pvVersionInfo" style="font-size:0.82rem; color:var(--text-muted);"></div>
+        </div>
+
+        <div id="pvGateBox" class="secure-media-stage hidden" style="padding:40px 20px; text-align:center;">
+          <div style="max-width:500px;">
+            <div style="font-size:2.6rem; margin-bottom:10px;">👁️‍🗨️</div>
+            <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:10px;" data-i18n="pv_gate_title">View-Once Lock</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;" data-i18n-html="pv_gate_desc"></p>
+            <button class="btn btn-gold" onclick="unlockAndConsumePreview()" data-i18n="pv_btn_unlock">Reveal Preview</button>
+          </div>
+        </div>
+
+        <div id="pvMediaStage" class="secure-media-stage hidden" oncontextmenu="return false;">
+          <div id="pvMediaContainer" style="width:100%; display:grid; place-items:center;"></div>
+          <div id="pvWatermarkLayer" class="watermark-layer hidden"></div>
+        </div>
+
+        <div id="pvExpiredBox" class="secure-media-stage hidden">
+          <div class="expired-box">
+            <div style="font-size:2.6rem; margin-bottom:10px;">🔒</div>
+            <h3 style="color:var(--gold-light); margin-bottom:8px;" data-i18n="pv_exp_title">View-Once Expired</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;" data-i18n="pv_exp_desc"></p>
+            <div id="pvPaymentInfoBox" style="padding:12px; border-radius:10px; background:rgba(212,175,55,0.1); border:1px solid var(--border-gold); font-size:0.84rem;"></div>
+          </div>
+        </div>
+
+        <div id="pvPaidBar" class="hidden" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px; border-radius:10px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.4);">
+          <span style="color:#6ee7b7; font-weight:600;" data-i18n="pv_paid_msg">HD Unlocked</span>
+          <a id="pvDownloadBtn" href="#" target="_blank" download class="btn btn-success btn-sm" data-i18n="pv_btn_dl">Download HD</a>
+        </div>
+
+        <p id="pvAdminNote" style="margin-top:14px; font-size:0.85rem; color:var(--text-muted);"></p>
+      </div>
+
+      <div class="glass-panel">
+        <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:6px;" data-i18n="rev_panel_title">Review</h3>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;" data-i18n="rev_panel_desc"></p>
+
+        <form id="previewReviewForm" onsubmit="submitPreviewReview(event)">
+          <div class="form-grid" style="margin-bottom:14px;">
+            <label class="checkbox-row" style="border-color:rgba(16,185,129,0.45);">
+              <input type="radio" name="workDecision" value="approved" checked />
+              <span data-i18n-html="rev_opt_ok"></span>
+            </label>
+            <label class="checkbox-row" style="border-color:rgba(245,158,11,0.45);">
+              <input type="radio" name="workDecision" value="changes_needed" />
+              <span data-i18n-html="rev_opt_chg"></span>
+            </label>
+          </div>
+
+          <div class="input-group">
+            <label data-i18n="rev_rating_lbl">Star Rating</label>
+            <div class="star-row" id="reviewStarRow">
+              <button type="button" class="star-btn active" onclick="setReviewRating(1)">★</button>
+              <button type="button" class="star-btn active" onclick="setReviewRating(2)">★</button>
+              <button type="button" class="star-btn active" onclick="setReviewRating(3)">★</button>
+              <button type="button" class="star-btn active" onclick="setReviewRating(4)">★</button>
+              <button type="button" class="star-btn active" onclick="setReviewRating(5)">★</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="pvCommentInput" data-i18n="rev_comment_lbl">Comment</label>
+            <textarea id="pvCommentInput" rows="3" data-i18n-placeholder="ph_rev_comment" placeholder="..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold" data-i18n="btn_submit_rev">Submit Review</button>
+        </form>
+
+        <div id="pvReviewHistory" style="margin-top:20px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 5: ADMIN PANEL -->
+  <main id="view-admin" class="hidden">
+    <div class="container portal-shell">
+      <div class="portal-header">
+        <div>
+          <span class="section-tag" data-i18n="admin_tag">Studio Control Center</span>
+          <h2 style="font-family:'Space Grotesk', sans-serif;" data-i18n="admin_title">Admin Dashboard</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="navigateTo('home')" data-i18n="btn_view_public">← Public Site</button>
+      </div>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" id="aTabBtn-portfolio" onclick="switchAdminTab('portfolio')" data-i18n="atab_portfolio">Portfolio</button>
+        <button class="tab-btn" id="aTabBtn-previews" onclick="switchAdminTab('previews')" data-i18n="atab_previews">Previews</button>
+        <button class="tab-btn" id="aTabBtn-enquiries" onclick="switchAdminTab('enquiries')" data-i18n="atab_enquiries">Enquiries</button>
+        <button class="tab-btn" id="aTabBtn-formbuilder" onclick="switchAdminTab('formbuilder')" data-i18n="atab_formbuilder">Form Builder</button>
+        <button class="tab-btn" id="aTabBtn-rates" onclick="switchAdminTab('rates')" data-i18n="atab_rates">Rates</button>
+        <button class="tab-btn" id="aTabBtn-messenger" onclick="switchAdminTab('messenger')" data-i18n="atab_messenger">Messenger</button>
+      </div>
+
+      <section id="aTab-portfolio">
+        <div class="form-grid" style="align-items:start;">
+          <div class="glass-panel">
+            <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:14px;" data-i18n="apf_title">Upload 3D</h3>
+            <form id="adminPortfolioForm" onsubmit="adminAddPortfolio(event)">
+              <div class="input-group">
+                <label for="pfTitle" data-i18n="lbl_proj_title">Project Title</label>
+                <input type="text" id="pfTitle" data-i18n-placeholder="ph_proj_title" placeholder="Villa" required />
+              </div>
+              <div class="form-grid">
+                <div class="input-group">
+                  <label for="pfCategory" data-i18n="lbl_category">Category</label>
+                  <select id="pfCategory">
+                    <option value="exterior">Exterior 3D</option>
+                    <option value="interior">Interior 3D</option>
+                    <option value="video">3D Walkthrough Video</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label for="pfMediaType" data-i18n="lbl_mediatype">Media Type</label>
+                  <select id="pfMediaType">
+                    <option value="image">Photo (Image)</option>
+                    <option value="video">Video</option>
+                  </select>
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="pfVisibility" data-i18n="lbl_visibility">Visibility</label>
+                <select id="pfVisibility">
+                  <option value="public" data-i18n="vis_public">Public</option>
+                  <option value="private" data-i18n="vis_private">Members Only</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="pfFile" data-i18n="lbl_pick_file">File</label>
+                <input type="file" id="pfFile" accept="image/*,video/*" onchange="autoDetectMediaType(this, 'pfMediaType')" />
+              </div>
+              <div class="input-group">
+                <label for="pfUrl" data-i18n="lbl_or_url">URL</label>
+                <input type="url" id="pfUrl" placeholder="https://..." />
+              </div>
+              <div class="input-group">
+                <label for="pfDesc" data-i18n="lbl_desc">Details</label>
+                <textarea id="pfDesc" rows="2" data-i18n-placeholder="ph_desc" placeholder="..."></textarea>
+              </div>
+              <button type="submit" id="pfSubmitBtn" class="btn btn-gold" style="width:100%;" data-i18n="btn_upload">Upload</button>
+            </form>
+          </div>
+
+          <div class="glass-panel">
+            <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:14px;" data-i18n="apf_list_title">Uploaded Works</h3>
+            <div id="adminPortfolioList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="aTab-previews" class="hidden">
+        <div class="form-grid" style="align-items:start;">
+          <div class="glass-panel">
+            <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:6px;" data-i18n="apv_title">Send Preview</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px;" data-i18n="apv_desc"></p>
+            <form id="adminPreviewForm" onsubmit="adminCreatePreview(event)">
+              <div class="input-group">
+                <label for="apClientPhone" data-i18n="lbl_client_phone">Client Phone</label>
+                <input type="tel" id="apClientPhone" data-i18n-placeholder="ph_phone" placeholder="9999999999" maxlength="10" required />
+              </div>
+              <div class="input-group">
+                <label for="apTitle" data-i18n="lbl_proj_ver">Title &amp; Version</label>
+                <input type="text" id="apTitle" data-i18n-placeholder="ph_proj_ver" placeholder="v1" required />
+              </div>
+              <div class="form-grid">
+                <div class="input-group">
+                  <label for="apMediaType" data-i18n="lbl_filetype">File Type</label>
+                  <select id="apMediaType">
+                    <option value="image">3D Image</option>
+                    <option value="video">3D Video</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label for="apAmount" data-i18n="lbl_balance">Balance (₹)</label>
+                  <input type="number" id="apAmount" placeholder="8500" min="0" />
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="apFile" data-i18n="lbl_pv_file">Upload File</label>
+                <input type="file" id="apFile" accept="image/*,video/*" onchange="autoDetectMediaType(this, 'apMediaType')" />
+              </div>
+              <div class="input-group">
+                <label for="apUrl" data-i18n="lbl_or_url">URL</label>
+                <input type="url" id="apUrl" placeholder="https://..." />
+              </div>
+              <div class="input-group">
+                <label for="apNote" data-i18n="lbl_client_note">Note</label>
+                <textarea id="apNote" rows="2" data-i18n-placeholder="ph_client_note" placeholder="..."></textarea>
+              </div>
+              <button type="submit" id="apSubmitBtn" class="btn btn-gold" style="width:100%;" data-i18n="btn_create_pv">Create Preview</button>
+            </form>
+          </div>
+
+          <div class="glass-panel">
+            <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:14px;" data-i18n="apv_list_title">Previews</h3>
+            <div id="adminPreviewsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="aTab-enquiries" class="hidden">
+        <div class="glass-panel">
+          <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:14px;" data-i18n="aenq_title">Enquiries</h3>
+          <div id="adminEnquiriesList"></div>
+        </div>
+      </section>
+
+      <section id="aTab-formbuilder" class="hidden">
+        <div class="form-grid" style="align-items:start;">
+          <div class="glass-panel">
+            <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:14px;" data-i18n="afb_title">Add Field</h3>
+            <form id="formBuilderForm" onsubmit="adminAddFormField(event)">
+              <div class="input-group">
+                <label for="fbLabel" data-i18n="lbl_field_name">Label</label>
+                <input type="text" id="fbLabel" data-i18n-placeholder="ph_field_name" placeholder="Location" required />
+              </div>
+              <div class="input-group">
+                <label for="fbType" data-i18n="lbl_field_type">Type</label>
+                <select id="fbType" onchange="toggleFbOptions()">
+                  <option value="text">Short Text</option>
+                  <option value="number">Number</option>
+                  <option value="textarea">Long Paragraph</option>
+                  <option value="select">Dropdown Options</option>
+                  <option value="date">Date Picker</option>
+                </select>
+              </div>
+              <div class="input-group hidden" id="fbOptionsWrap">
+                <label for="fbOptions" data-i18n="lbl_options">Options</label>
+                <input type="text" id="fbOptions" placeholder="Contemporary, Traditional Kerala, Modern Luxury" />
+              </div>
+              <label class="checkbox-row" style="margin-bottom:14px;">
+                <input type="checkbox" id="fbRequired" checked />
+                <span data-i18n="lbl_required">Required</span>
+              </label>
+              <button type="submit" class="btn btn-gold" style="width:100%;" data-i18n="btn_add_field">Add Field</button>
+            </form>
+          </div>
+
+          <div class="glass-panel">
+            <div class="item-card-top" style="align-items:center;">
+              <h3 style="font-family:'Space Grotesk', sans-serif;" data-i18n="afb_list_title">Form Fields</h3>
+              <button class="btn btn-outline btn-sm" onclick="adminResetDefaultFormFields()">↻ Default Reset</button>
+            </div>
+            <div id="adminFormFieldsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="aTab-rates" class="hidden">
+        <div class="glass-panel" style="max-width:720px;">
+          <h3 style="font-family:'Space Grotesk', sans-serif; margin-bottom:6px;" data-i18n="arates_title">Rate Card</h3>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:18px;" data-i18n="arates_desc"></p>
+          <form id="adminRatesForm" onsubmit="adminSaveRates(event)">
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="rateSqFt" data-i18n="lbl_rate_sqft">Sq.Ft Rate</label>
+                <input type="number" id="rateSqFt" step="0.5" min="0" required />
+              </div>
+              <div class="input-group">
+                <label for="rateImage" data-i18n="lbl_rate_img">Image Rate</label>
+                <input type="number" id="rateImage" min="0" required />
+              </div>
+              <div class="input-group">
+                <label for="rateView" data-i18n="lbl_rate_view">View Rate</label>
+                <input type="number" id="rateView" min="0" required />
+              </div>
+              <div class="input-group">
+                <label for="rateVideo" data-i18n="lbl_rate_vid">Video Fee</label>
+                <input type="number" id="rateVideo" min="0" required />
+              </div>
+              <div class="input-group">
+                <label for="rateInteriorMult" data-i18n="lbl_rate_int">Interior Mult</label>
+                <input type="number" id="rateInteriorMult" step="0.05" min="1" required />
+              </div>
+              <div class="input-group">
+                <label for="rateComboMult" data-i18n="lbl_rate_combo">Combo Mult</label>
+                <input type="number" id="rateComboMult" step="0.05" min="1" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="rateUpi" data-i18n="lbl_rate_upi">UPI Info</label>
+              <input type="text" id="rateUpi" placeholder="jaan3dkollam@okaxis / GPay: 9876543210" />
+            </div>
+            <button type="submit" class="btn btn-gold" data-i18n="btn_save_rates">Save Rates</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="aTab-messenger" class="hidden">
+        <div class="glass-panel" style="padding:18px;">
+          <div class="messenger-layout">
+            <div>
+              <div style="font-weight:600; font-size:0.88rem; margin-bottom:10px; color:var(--gold-light);" data-i18n="achat_list_title">Clients</div>
+              <div id="adminChatThreadList" class="chat-list"></div>
+            </div>
+
+            <div class="chat-window">
+              <div class="chat-header">
+                <strong id="adminActiveChatName" data-i18n="achat_select_prompt">Select client</strong>
+                <span id="adminActiveChatPhone" class="badge badge-cyan hidden"></span>
+              </div>
+              <div id="adminChatMessages" class="chat-messages">
+                <p style="color:var(--text-muted); text-align:center; margin:auto;" data-i18n="achat_empty_msg"></p>
+              </div>
+              <form class="chat-input-bar" onsubmit="sendAdminMessage(event)">
+                <input type="text" id="adminChatInput" data-i18n-placeholder="ph_admin_chat" placeholder="..." disabled required />
+                <button type="submit" id="adminChatSendBtn" class="btn btn-gold" disabled data-i18n="btn_send">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Fullscreen Portfolio Lightbox Modal -->
+  <div id="workModal" class="modal" onclick="handleModalBackdropClick(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeWorkModal()">×</button>
+      <div id="modalMedia" style="background:#000; min-height:260px; max-height:70vh; display:grid; place-items:center;" oncontextmenu="return false;"></div>
+      <div style="padding:20px;">
+        <div id="modalMeta" style="font-size:0.78rem; color:var(--cyan); text-transform:uppercase; margin-bottom:4px;"></div>
+        <h3 id="modalTitle" style="font-family:'Space Grotesk', sans-serif; margin-bottom:6px;"></h3>
+        <p id="modalDesc" style="color:var(--text-muted); font-size:0.9rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- App Config, Multi-Language Engine & Core Logic -->
+  <script src="./js/config.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
