@@ -19,7 +19,6 @@ const JAAN_CONFIG = {
     storageBucket: "jaan-3d-interiors.firebasestorage.app",
     messagingSenderId: "797928032857",
     appId: "1:797928032857:web:accbaadc7c498966baff48"
-};
  
   },
 
